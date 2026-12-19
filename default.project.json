@@ -1,0 +1,15 @@
+{
+  "name": "BusinessEmpire",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "BusinessEmpire": { "$path": "src/ReplicatedStorage/BusinessEmpire" }
+    },
+    "ServerScriptService": {
+      "BusinessEmpireServer": { "$path": "src/ServerScriptService/BusinessEmpireServer" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "$path": "src/StarterPlayer/StarterPlayerScripts" }
+    }
+  }
+}
