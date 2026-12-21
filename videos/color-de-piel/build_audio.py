@@ -1,5 +1,5 @@
 """Genera las voces (edge-tts), la línea de tiempo y la pista de audio del video.
-Uso: python3 build_audio.py <carpeta_trabajo>
+Uso: python3 build_audio.py <carpeta_trabajo> [guion.txt]
 Salida en la carpeta de trabajo: voz/NNN.mp3, timeline.js (datos para render.html), voces.wav
 """
 import asyncio, json, os, re, subprocess, sys
@@ -12,6 +12,7 @@ import edge_tts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = sys.argv[1]
+GUION = sys.argv[2] if len(sys.argv) > 2 else f"{HERE}/guion.txt"
 os.makedirs(f"{WORK}/voz", exist_ok=True)
 SR = 24000
 FPS = 30
@@ -22,11 +23,12 @@ VOICES = {
     "S": dict(voice="es-MX-JorgeNeural", rate="-8%", pitch="-12Hz"),
     "M": dict(voice="es-CO-SalomeNeural", rate="+6%", pitch="+18Hz"),
     "V": dict(voice="es-CL-CatalinaNeural", rate="+4%", pitch="+8Hz"),
+    "N": dict(voice="es-AR-TomasNeural", rate="-6%", pitch="-4Hz"),  # narrador
 }
 
 def parse():
     items, chap = [], -1
-    for raw in open(f"{HERE}/guion.txt", encoding="utf-8"):
+    for raw in open(GUION, encoding="utf-8"):
         raw = raw.rstrip("\n")
         if not raw.strip() or raw.startswith("#"):
             continue
@@ -35,7 +37,7 @@ def parse():
             chap += 1
             items.append(dict(kind="card", title=title, sub=sub, chap=chap))
             continue
-        m = re.match(r"^([LTSMV]): (.*?)\s*(\{(.*)\})?$", raw)
+        m = re.match(r"^([LTSMVN]): (.*?)\s*(\{(.*)\})?$", raw)
         who, text, tags = m.group(1), m.group(2), m.group(4) or ""
         o = {}
         say = re.search(r"say=(.*)$", tags)

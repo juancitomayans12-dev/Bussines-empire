@@ -1,0 +1,119 @@
+# Los hijos de Ika — guion (narrador en off)
+# N = narrador. Etiquetas {clave=valor}: sc=escenario, pj=personaje, tone=tono de piel (0 claro … 11.5 muy oscuro),
+# mt=1 cambio gradual de tono durante la frase (generaciones), gen=desde-hasta (contador de generaciones),
+# era=texto_de_época (los _ son espacios), in=recuadro:paso (o in=none), act=acción, eyes=blue, say=texto hablado distinto.
+
+N: Este es Ika. Vive en el este de África, hace unos setenta mil años. Caza, camina, busca agua... y no tiene idea de algo increíble. {sc=savanna pj=ika tone=10.5 era=hace_70.000_años act=idle in=none}
+N: Ika es tu antepasado. Y el mío. Y el de cada persona que vas a conocer en tu vida. {act=look}
+N: En los próximos minutos vamos a seguir a sus hijos, a sus nietos, y a los nietos de sus nietos. Generación tras generación. {pj=familia act=walk}
+N: Algunos se van a quedar bajo el sol de África. Otros van a caminar hasta el hielo. Y en el camino, su piel va a cambiar de color.
+N: Pero para entender por qué, primero tenemos que ir mucho más atrás. Antes de Ika. Antes de todo. {pj=ika act=look}
+
+== Los hijos de Ika | Un viaje de dos millones de años por el color de la piel
+== Antes de Ika | Hace unos dos millones de años
+N: Conocé a los antepasados de Ika. Viven en África, hace unos dos millones de años, y están cubiertos de pelo, como los chimpancés. {sc=forest pj=ape tone=1 era=hace_~2_millones_de_años act=idle}
+N: Y acá viene la primera sorpresa: debajo de todo ese pelo, su piel probablemente era clara. Como la de un chimpancé, que debajo del pelo es bastante clara. {act=look}
+N: El pelo ya los protegía del sol. No necesitaban una piel oscura.
+N: Pero el clima cambió. Los bosques se achicaron, aparecieron grandes llanuras abiertas, y estos antepasados empezaron a caminar y a correr largas distancias bajo un sol tremendo. {sc=savanna act=walk}
+N: Un cuerpo peludo se recalienta. Así que, generación tras generación, se fueron imponiendo los que tenían menos pelo y más glándulas de sudor. {pj=ape2 tone=1.5 mt=1 gen=1-20000}
+N: El sudor los enfriaba. Pero ahora su piel quedaba desnuda, de frente al sol. {act=look in=uv:0}
+N: Y ese sol, en el ecuador, es implacable. Su radiación ultravioleta daña la piel, y, según la hipótesis más aceptada, destruye una vitamina vital: el folato. {in=uv:1}
+N: El folato es clave para fabricar ADN nuevo. Sin él, los bebés pueden nacer con problemas graves. Y en la evolución, eso es lo que más pesa.
+N: Entonces pasó algo. Entre muchísimos bebés, algunos nacían con la piel un poquito más oscura. Tenían más melanina. {tone=4 mt=1 gen=20000-30000 act=idle}
+N: La melanina es un pigmento que funciona como una sombrilla dentro de la piel. Absorbe la radiación antes de que haga daño. {in=uv:2}
+N: Esos bebés tenían un poco más de chances de crecer sanos y de tener sus propios hijos. Y esos hijos heredaban la piel oscura. {tone=7.5 mt=1 gen=30000-45000 in=none act=walk}
+N: Repetí eso durante miles y miles de generaciones... y la piel se oscureció. {pj=ika tone=10.5 mt=1 gen=45000-60000}
+N: Estudios de un gen llamado eme ce uno erre sugieren que nuestros antepasados ya tenían la piel oscura hace más de un millón de años. {act=idle era=hace_más_de_1_millón_de_años}
+N: Así que la piel oscura no es una variación de una piel clara original. Es la piel de los primeros humanos. {act=look}
+
+== El secreto de la piel | Lo que pasa adentro
+N: Volvamos con Ika. Para entender lo que les va a pasar a sus descendientes, hay que mirar adentro de su piel. {sc=savanna pj=ika tone=10.5 era=hace_70.000_años act=idle in=skin:0}
+N: En la base de la piel viven unas células llamadas melanocitos. Son pequeñas fábricas de melanina. {in=skin:1}
+N: Y acá va un dato que rompe un mito: todas las personas tienen, más o menos, la misma cantidad de melanocitos. {in=skin:2}
+N: Lo que cambia es cuánto trabajan: cuánta melanina fabrican, de qué tipo, y cómo la reparten.
+N: Hay dos tipos. La eumelanina, marrón oscura, casi negra; y la feomelanina, rojiza y amarillenta. La mezcla de las dos arma todos los tonos humanos. {in=melanins:1}
+N: Pero la melanina tiene un costo. Y ese costo se llama vitamina D. {in=balance:0}
+N: La piel fabrica vitamina D con un tipo de luz ultravioleta, la U V B. Y la vitamina D es indispensable para que los huesos aprovechen el calcio.
+N: Mucha melanina protege el folato, pero frena la vitamina D. Poca melanina deja fabricar vitamina D, pero pone en riesgo el folato. {in=balance:1}
+N: Es un equilibrio. La antropóloga Nina Jablonski y el geógrafo George Chaplin lo explicaron así: el color de la piel es un compromiso entre dos necesidades. {in=balance:2}
+N: En el este de África, con sol fuerte todo el año, el equilibrio de Ika es perfecto: piel bien oscura, y sol de sobra para la vitamina D. {in=none act=look}
+N: El problema va a aparecer... cuando sus descendientes se vayan.
+
+== La gran partida | Hace unos 60.000 años
+N: Hace unos cincuenta a setenta mil años, grupos de descendientes de Ika empezaron a salir de África. {sc=desert pj=familia act=walk era=hace_~60.000_años in=map:1}
+N: No fue un viaje planeado. Nadie dijo: vamos a conquistar el mundo. Un grupo avanzaba unos kilómetros buscando comida. Sus hijos, otros kilómetros más. Y sus nietos, otros más. {in=map:2}
+N: Así, generación tras generación, los hijos de Ika llegaron a Asia, a Australia, a Europa... y mucho después, a América. {gen=1-2500 mt=1 tone=10.5}
+N: Y en cada lugar, el sol era distinto. {in=map:0}
+N: Cerca del ecuador, el sol pega fuerte todo el año. Pero cuanto más lejos del ecuador, más inclinada llega la luz, y en invierno casi no llega U V B.
+N: Ahora vamos a seguir a varias ramas de esta familia. Mirá bien lo que le pasa a su piel. {in=none act=look}
+
+== Rama uno: el sol de siempre | Sur de Asia y Oceanía
+N: Algunos descendientes de Ika siguieron la costa, hacia el sur de Asia, y llegaron hasta Australia y las islas del Pacífico. {sc=coast pj=mujer tone=10.5 act=walk era=hace_~50.000_años in=none}
+N: Ahí el sol seguía siendo fuerte. Así que el equilibrio no cambió: la piel siguió siendo oscura. {tone=11 mt=1 gen=2000-4000 act=idle}
+N: Por eso, hoy, muchos pueblos de Melanesia tienen la piel tan oscura como muchos pueblos africanos. {act=look}
+N: Pero ojo: genéticamente, están entre los grupos humanos más alejados entre sí. Mismo tono, historias distintas. Mismo sol, misma respuesta. {in=map:4}
+
+== Rama dos: hacia el hielo | Europa, hace 10.000 años
+N: Otra rama caminó hacia el norte, hasta Europa. Allí los esperaba una tierra fría, con inviernos largos y oscuros. {sc=iceage pj=cazador tone=10 act=walk era=hace_~40.000_años in=none}
+N: Uno podría pensar que, al llegar, su piel se aclaró enseguida. Pero mirá a este descendiente de Ika. Vive en lo que hoy es Inglaterra, hace unos diez mil años. {tone=9.5 eyes=blue act=idle era=hace_~10.000_años}
+N: Sus huesos se encontraron en una cueva llamada Cheddar. Y en 2018, un análisis de su ADN reveló algo sorprendente: probablemente tenía la piel oscura... y los ojos claros, posiblemente azules. {act=look in=cheddar:1}
+N: ¿Cómo sobrevivía con tan poco sol? Por lo que comía. {in=none act=fish}
+N: Los cazadores y pescadores comían mucho pescado, carne e hígado. Y esos alimentos traen vitamina D lista para usar. No dependían tanto del sol. {in=timeline:1}
+N: Pero todo iba a cambiar con un invento. {in=none act=look}
+
+== El invento que aclaró la piel | La agricultura
+N: Hace unos ocho mil años llegaron a Europa agricultores desde Anatolia, la actual Turquía. Traían semillas, animales... y variantes genéticas de piel más clara. {sc=village pj=agricultora tone=6.5 eyes=brown act=farm era=hace_~8.000_años in=timeline:2}
+N: Con la agricultura, la dieta cambió. Mucho trigo, mucha cebada... y mucha menos vitamina D.
+N: Ahora sí, en esas tierras de poco sol, la piel clara daba una ventaja enorme: fabricaba más vitamina D. {tone=5 mt=1 gen=1-120 in=none}
+N: Variantes de genes como SLC24A5 y SLC45A2 se volvieron cada vez más comunes, generación tras generación. {in=genes:1 say=Variantes de genes llamados ese ele ce veinticuatro a cinco, y ese ele ce cuarenta y cinco a dos, se volvieron cada vez más comunes, generación tras generación.}
+N: Con nuevas migraciones desde las estepas del este, la mezcla siguió. Y la piel se siguió aclarando. {pj=cazador eyes=blue tone=2.5 mt=1 gen=120-300 in=none act=walk}
+N: El ADN antiguo muestra que la piel clara se volvió mayoritaria en Europa recién en los últimos miles de años. {in=timeline:3 act=idle era=hace_~3.000_años}
+N: En la historia de la familia de Ika, eso es ayer. La idea de un europeo blanco de toda la vida es, en realidad, bastante reciente. {act=look}
+
+== Rama tres: el otro camino | Este de Asia
+N: Mientras tanto, otra rama de la familia se instaló en el este de Asia, en zonas también alejadas del ecuador. {sc=asia pj=mujer tone=9 eyes=brown act=walk era=hace_~40.000_años in=none}
+N: Y su piel también se aclaró. Pero acá viene lo fascinante: lo hizo por otro camino genético. {tone=4 mt=1 gen=1-1200 act=idle}
+N: En el este de Asia, la piel clara se asocia con otras variantes, por ejemplo en un gen llamado OCA2. No son las mismas que en Europa. {in=genes:1 say=En el este de Asia, la piel clara se asocia con otras variantes, por ejemplo en un gen llamado o ce a dos. No son las mismas que en Europa.}
+N: Es como si dos familias llegaran al mismo destino por rutas diferentes. En biología, eso se llama evolución convergente. {in=genes:2}
+N: Y nos enseña algo clave: dos personas con un tono parecido pueden tener historias genéticas muy distintas. {in=none act=look}
+
+== Rama cuatro: el Ártico | La excepción que confirma la regla
+N: Algunos descendientes de Ika llegaron todavía más lejos: al Ártico. Un lugar con meses de oscuridad casi total. {sc=arctic pj=cazador tone=7 eyes=brown act=walk era=hace_~5.000_años in=none}
+N: Si la regla fuera menos sol, piel más clara, ellos deberían tener la piel clarísima. {act=idle}
+N: Pero no. Los pueblos inuit tienen la piel más oscura de lo que uno esperaría para esa latitud. {act=look}
+N: La razón está en su dieta: pescado y mamíferos marinos, cargados de vitamina D. {act=fish in=inuit:1}
+N: Y además, la nieve y el hielo reflejan mucha radiación. Así que un poco de melanina les sigue viniendo bien. {in=inuit:2}
+
+== Los que se quedaron | África, el continente de todos los colores
+N: ¿Y los descendientes de Ika que nunca se fueron de África? {sc=africa2 pj=ika tone=10.5 eyes=brown act=look era=hace_70.000_años_a_hoy in=none}
+N: Ellos también siguieron evolucionando todo ese tiempo. Y hoy, África es el lugar del mundo con más diversidad de tonos de piel. {pj=multitudAfrica act=idle in=africa:2}
+N: Ahí están algunas de las pieles más oscuras del planeta, como las de pueblos nilóticos de Sudán del Sur. Y también pieles bastante más claras, como las de los pueblos san, del sur del continente.
+N: Y hay más. Un estudio de 2017, liderado por la genetista Sarah Tishkoff, encontró que algunas variantes genéticas que aclaran la piel nacieron en África, hace cientos de miles de años. {in=africa:3}
+N: O sea que, cuando los hijos de Ika se fueron, ya llevaban en la mochila genes para aclarar y para oscurecer. La evolución no tuvo que inventar todo de cero. {in=none}
+N: No existe un color africano. Existe una enorme variedad, que es la raíz de todas las demás.
+
+== El reencuentro | Hoy
+N: Pasaron unas tres mil generaciones desde Ika. Y hoy, sus descendientes vuelven a encontrarse: en las mismas ciudades, en los mismos colectivos, en las mismas escuelas. {sc=city pj=multitud era=hoy in=none act=walk}
+N: Mirá sus tonos. Cada uno es la huella del sol bajo el que vivieron sus antepasados... y de lo que comían. {act=idle}
+N: Pero esa huella dice muy poco del resto de una persona. Todos los seres humanos compartimos alrededor del noventa y nueve coma nueve por ciento del ADN. {in=pie:0}
+N: Y de la poca variación que hay, la mayor parte está dentro de cada población, no entre poblaciones. {in=pie:1}
+N: El color depende de un puñado de genes que se adaptaron al sol. Por eso, dos hermanos con los mismos padres pueden tener tonos bastante distintos. {in=none pj=hermanos}
+N: Entonces, ¿de dónde salió la idea de dividir a la humanidad por colores? {pj=multitud in=history:0}
+N: En el siglo dieciocho, naturalistas como Carl Linnaeus clasificaron a las personas en variedades según el color, y les inventaron personalidades, con los europeos siempre arriba. {in=history:1}
+N: Esas ideas se usaron para justificar la esclavitud y el colonialismo. No eran ciencia: eran prejuicios disfrazados de ciencia. {in=history:3}
+N: Hoy la ciencia es clara: la raza no es una categoría biológica bien definida. Es una construcción social. Y el racismo, aunque no tenga base biológica, tiene consecuencias muy reales. {in=history:4}
+
+== Lo que el sol nos dejó | Para cuidarnos hoy
+N: Hay algo práctico que aprender de toda esta historia. Hoy, muchos vivimos lejos del lugar donde vivieron nuestros antepasados. {sc=city pj=hermanos in=none act=idle}
+N: Una persona de piel oscura que vive lejos del ecuador, y pasa mucho tiempo bajo techo, puede necesitar prestarle atención a su vitamina D. Vale la pena consultarlo con un médico. {in=balance:1}
+N: Y una persona de piel clara, bajo un sol fuerte, se quema con facilidad y tiene más riesgo de cáncer de piel. {in=uv:1}
+N: Pero ojo: ninguna piel es inmune. En las pieles oscuras, el cáncer de piel a veces aparece en las palmas, en las plantas de los pies o debajo de las uñas, y suele detectarse tarde. {in=none}
+N: Incluso algunos aparatos médicos, como los oxímetros de pulso, pueden medir peor en las pieles oscuras. Conocer la ciencia de la piel también es cuidar la salud. {in=oxi:0}
+
+== La familia de Ika | Final
+N: Volvamos al principio. A Ika, parado bajo el sol de África, hace setenta mil años. {sc=sunset pj=ika tone=10.5 eyes=brown act=look era=hace_70.000_años in=none}
+N: Él no sabía que sus descendientes iban a cruzar desiertos, montañas, hielos y océanos. {act=idle}
+N: Que algunos iban a mantener su piel oscura, y otros la iban a ir aclarando, generación tras generación, para fabricar vitamina D bajo cielos grises. {pj=final}
+N: Cada tono de piel que ves hoy cuenta un pedacito de ese viaje. Ninguno es mejor. Ninguno es el original. Todos son la misma familia, adaptándose al sol.
+N: Así que la próxima vez que mires a alguien con otro color de piel... acordate de Ika. {era=hoy}
+N: Porque, en el fondo, es tu pariente.
