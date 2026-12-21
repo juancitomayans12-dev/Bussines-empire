@@ -17,7 +17,7 @@ def note(m):  # MIDI -> Hz
 
 def env_ad(n, a, d):
     e = np.ones(n)
-    na, nd = int(a * SR), int(d * SR)
+    na, nd = min(int(a * SR), n // 2), min(int(d * SR), n // 2)  # el último acorde puede quedar corto
     e[:na] = np.linspace(0, 1, na)
     e[-nd:] *= np.linspace(1, 0, nd)
     return e
