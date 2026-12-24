@@ -22,6 +22,8 @@ Video animado de unos 17 minutos (1920×1080, 30 fps), con 5 personajes que tien
 
 ## Fuentes de los datos científicos
 
+_Nota: esta lista se escribió de memoria; las citas no se cotejaron con los trabajos originales. Conviene revisarlas antes de publicarlas._
+
 - Jablonski y Chaplin (2000), *The evolution of human skin coloration*: equilibrio folato / vitamina D.
 - Rogers, Iltis y Wooding (2004): MC1R y piel oscura hace más de 1,2 millones de años.
 - Brace y otros (2019) y el análisis del Hombre de Cheddar (2018): piel oscura y ojos claros probables.
