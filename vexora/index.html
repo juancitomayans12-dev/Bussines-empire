@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vexora: de WhatsApp a tu compra</title>
+<meta name="claude:search" content="Tutorial guiado e interactivo de cinco pasos que muestra cómo pasar de un enlace de WhatsApp a la tienda Vexora y comprar un ventilador de cuello sin aspas. Pantallas animadas con un teléfono, un chat, la ilustración del producto y los pasos de compra, en tonos aqua y azul profundo. Funciona como una guía de compra o un onboarding de tienda online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2fbfd,#04161f);--card:light-dark(#ffffff,#0a2633);--ink:light-dark(#05293a,#e6f7fb);--soft:light-dark(#4d6b78,#9ec3cf);
+--aqua:#00b8d9;--deep:light-dark(#0a4f6e,#7fdcf0);--field:light-dark(#d7f5fb,#08303f);--accent:#ff6b4a;--line:light-dark(#cfe9f0,#14404f);
+--wa:#25d366;--waBg:light-dark(#efe7dd,#0b141a);--waIn:light-dark(#ffffff,#202c33);--waOut:light-dark(#d9fdd3,#005c4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.6vw,44px)}
+p{margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+
+/* shell */
+.app{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);position:relative;z-index:3}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px Sora,sans-serif;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.bar{flex:1;max-width:360px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--aqua),var(--deep));border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.count{font:600 14px Sora,sans-serif;color:var(--soft);white-space:nowrap}
+
+main{position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.b1{width:52vmax;height:52vmax;background:var(--field);right:-18vmax;top:-20vmax}
+.b2{width:30vmax;height:30vmax;background:color-mix(in srgb,var(--aqua) 30%,transparent);left:-12vmax;bottom:-14vmax}
+
+.screen{position:absolute;inset:0;display:grid;align-items:center;padding:8px clamp(16px,4vw,40px) 24px;overflow-y:auto;
+opacity:0;visibility:hidden;transform:translateX(40px) scale(.98);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+.screen.back{transform:translateX(-40px) scale(.98)}
+.screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.wrap{width:100%;max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.copy{display:grid;gap:18px;justify-items:start}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--soft);max-width:34ch}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 14px Sora,sans-serif;color:var(--deep);background:var(--field);padding:7px 14px;border-radius:99px}
+
+/* reveal */
+.on .rv{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 110ms + 150ms)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:16px;border:0;cursor:pointer;
+font:700 17px Sora,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .3s,background .3s}
+.pri{background:linear-gradient(135deg,var(--aqua),#0077b6);color:#fff;box-shadow:0 10px 28px -10px #0096c7}
+.pri:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px #0096c7}
+.pri:active{transform:scale(.97)}
+.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.ghost:hover{border-color:var(--aqua)}
+.btn:focus-visible,.dot:focus-visible,.copybtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.2s 1.2s infinite}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+
+/* footer nav */
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,40px) max(16px,env(safe-area-inset-bottom));position:relative;z-index:3}
+.dots{display:flex;gap:8px}
+.dot{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dot::before{content:"";width:10px;height:10px;border-radius:9px;background:var(--line);transition:all .4s}
+.dot.on::before{width:28px;background:var(--aqua)}
+#prev[disabled]{opacity:0;pointer-events:none}
+
+/* step 1 hero */
+.hero-art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--aqua) 40%,transparent);animation:pulse 4s infinite ease-out}
+.ring:nth-child(2){animation-delay:1.3s}.ring:nth-child(3){animation-delay:2.6s}
+@keyframes pulse{from{width:30%;height:30%;opacity:1}to{width:100%;height:100%;opacity:0}}
+.disc{width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--card),var(--field) 70%);display:grid;place-items:center;box-shadow:0 30px 80px -30px #0096c7}
+.fan{width:84%;overflow:visible}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.wind path{stroke-dasharray:14 120;animation:wind 2.4s linear infinite}
+.wind path:nth-child(2){animation-delay:.5s}.wind path:nth-child(3){animation-delay:1s}.wind path:nth-child(4){animation-delay:1.5s}
+@keyframes wind{from{stroke-dashoffset:134}to{stroke-dashoffset:0}}
+.wave{display:inline-block;animation:wave 2.2s 1s infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:none}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
+
+/* phone */
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:44px;padding:11px;background:linear-gradient(160deg,#1c2b33,#05090c);box-shadow:0 40px 80px -30px rgba(0,60,90,.6),inset 0 0 0 2px #33444d;position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:24px;margin-left:-42px;background:#000;border-radius:20px;z-index:5}
+.scr{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--waBg)}
+.wa{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s}
+.wa-h{background:light-dark(#008069,#202c33);color:#fff;padding:52px 14px 12px;display:flex;align-items:center;gap:10px;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.av svg{width:24px;height:24px}
+.wa-h small{display:block;opacity:.8;font-size:11px}
+.chat{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4}
+.msg{max-width:86%;padding:7px 10px 6px;border-radius:10px;background:var(--waIn);color:light-dark(#111b21,#e9edef);box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(10px) scale(.96);transform-origin:left bottom;transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.msg.out{align-self:flex-end;background:var(--waOut);transform-origin:right bottom}
+.msg.show{opacity:1;transform:none}
+.msg time{display:block;text-align:right;font-size:10px;opacity:.6}
+.lnk{color:light-dark(#027eb5,#53bdeb);text-decoration:underline;position:relative;border-radius:4px;transition:background .3s}
+.lnk.hl{background:color-mix(in srgb,var(--aqua) 30%,transparent)}
+.prev{margin-top:6px;border-radius:8px;overflow:hidden;background:light-dark(#f0f2f5,#111b21);display:flex;gap:8px;align-items:center;padding:6px}
+.prev b{font-size:12px}.prev span{display:block;font-size:11px;opacity:.7}
+.prev .av{border-radius:8px;width:38px;height:38px;flex:none}
+.finger{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;pointer-events:none;z-index:6;transition:opacity .3s,transform .3s}
+.finger.tap{opacity:1;animation:tap .9s ease}
+@keyframes tap{0%{transform:scale(1.4)}40%{transform:scale(.8)}100%{transform:scale(1)}}
+.store{position:absolute;inset:0;background:var(--card);transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.scr.open .store{transform:none}
+.scr.open .wa{transform:translateY(-12%);opacity:.3}
+.url{margin:46px 12px 0;padding:7px 12px;border-radius:12px;background:var(--field);font-size:11px;color:var(--soft);display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap}
+.url svg{width:12px;height:12px;flex:none}
+.st-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font:700 15px Sora,sans-serif}
+.st-hero{margin:0 12px;border-radius:18px;background:linear-gradient(150deg,var(--field),color-mix(in srgb,var(--aqua) 35%,var(--field)));aspect-ratio:1.05;display:grid;place-items:center}
+.st-hero svg{width:78%}
+.sk{height:10px;border-radius:6px;background:var(--line);margin:12px 14px 0}
+.sk.s{width:45%}
+.st-btn{margin:14px 12px 0;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--aqua),#0077b6);color:#fff;font:700 13px Sora,sans-serif;display:grid;place-items:center}
+
+/* list steps */
+.steps{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;width:100%;max-width:460px}
+.steps li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.steps li b{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font:700 16px Sora,sans-serif;background:var(--field);color:var(--deep);transition:all .45s}
+.steps li.act{border-color:var(--aqua);transform:translateX(6px);box-shadow:0 12px 28px -18px #0096c7}
+.steps li.act b{background:var(--aqua);color:#fff}
+.steps li.done b{background:var(--deep);color:var(--bg)}
+.steps span{font-weight:500;text-align:start}
+.replay{background:none;border:0;cursor:pointer;color:var(--deep);font:600 15px Sora,sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0}
+.replay svg{width:18px;height:18px}
+
+/* product */
+.prod{position:relative;justify-self:center;width:100%;max-width:540px;aspect-ratio:1;border-radius:40px;background:linear-gradient(160deg,var(--field),color-mix(in srgb,var(--aqua) 28%,var(--field)));display:grid;place-items:center;overflow:hidden}
+.prod::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 65%)}
+.prod .fan{width:78%;position:relative}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:var(--card);font:600 13px Sora,sans-serif;box-shadow:0 12px 30px -14px rgba(0,70,100,.45);opacity:0}
+.on .chip{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d) * 180ms + 700ms)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.chip svg{width:18px;height:18px;color:var(--aqua)}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.ben div{padding:16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);display:grid;gap:8px;transition:transform .3s,border-color .3s}
+.ben div:hover{transform:translateY(-4px);border-color:var(--aqua)}
+.ben i{width:42px;height:42px;border-radius:14px;background:var(--field);display:grid;place-items:center;color:var(--deep)}
+.ben i svg{width:22px;height:22px}
+.ben b{font:600 16px Sora,sans-serif;line-height:1.2}
+.ben small{color:var(--soft);font-size:14px;line-height:1.35}
+
+/* buy phone */
+.pp{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;padding-top:46px;font-size:12px}
+.zone{margin:8px 12px 0;border-radius:14px;padding:8px;border:2px dashed transparent;transition:all .4s;position:relative}
+.zone.hl{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.zone .st-hero{margin:0;aspect-ratio:1.5}
+.zone .st-hero svg{width:58%}
+.pp h4{margin:0;font:700 14px Sora,sans-serif}
+.pp .pr{color:var(--soft);font-size:11px;margin-top:3px}
+.opts{display:flex;gap:6px;margin-top:4px}
+.opts span{padding:5px 10px;border-radius:9px;border:1.5px solid var(--line);font-size:11px;transition:all .3s}
+.opts span.sel{border-color:var(--aqua);background:var(--field);color:var(--deep);font-weight:600}
+.zone .st-btn{margin:0;transition:transform .3s}
+.zone.hl .st-btn{animation:bump 1s infinite}
+@keyframes bump{50%{transform:scale(1.04)}}
+.pay{position:absolute;inset:0;background:var(--card);padding:56px 14px 14px;transform:translateX(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);display:grid;align-content:start;gap:10px}
+.pay.in{transform:none}
+.pay h4{font:700 15px Sora,sans-serif;margin:0}
+.fld{height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.fld.half{width:60%}
+
+/* final */
+.final{position:relative;z-index:1;text-align:center;justify-items:center;max-width:720px;margin:auto;display:grid;gap:22px}
+.heart{width:120px;height:120px;border-radius:36px;background:linear-gradient(135deg,var(--aqua),#0077b6);display:grid;place-items:center;color:#fff;box-shadow:0 24px 50px -20px #0096c7;animation:beat 2.4s infinite}
+.heart svg{width:60px;height:60px}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.08)}}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.note{font-size:14px;color:var(--soft)}
+
+@media(max-width:860px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:8px 16px}
+.copy{justify-items:center;text-align:center}
+.lead{margin-inline:auto}
+.hero-art{max-width:300px;order:-1}
+.prod{max-width:360px;border-radius:30px}
+.phone{width:min(200px,52vw);order:-1;border-radius:34px;padding:8px}.phone .scr{border-radius:27px}.steps li{padding:10px 12px}
+.steps li.act{transform:none}
+.screen{align-items:start}
+}
+@media(max-width:420px){footer .btn{padding:0 16px}.dots{gap:0}.dot{width:30px}.ben div{padding:12px}.ben small{display:none}.count{display:none}.chip{font-size:11px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.msg,.chip{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe8ef"/></linearGradient>
+  <linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00b8d9"/><stop offset="1" stop-color="#0077b6"/></linearGradient>
+  <symbol id="fan" viewBox="0 0 400 320">
+   <ellipse cx="200" cy="290" rx="130" ry="14" fill="#003a52" opacity=".15"/>
+   <path d="M70 120 C70 250 330 250 330 120" fill="none" stroke="url(#gEdge)" stroke-width="64" stroke-linecap="round"/>
+   <path d="M70 120 C70 250 330 250 330 120" fill="none" stroke="url(#gBody)" stroke-width="52" stroke-linecap="round"/>
+   <path d="M70 120 C70 250 330 250 330 120" fill="none" stroke="#9fd3e0" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" transform="translate(0 -14)"/>
+   <g fill="#0a4f6e" opacity=".75">
+    <rect x="58" y="96" width="24" height="5" rx="2.5"/><rect x="58" y="108" width="24" height="5" rx="2.5"/><rect x="58" y="120" width="24" height="5" rx="2.5"/>
+    <rect x="318" y="96" width="24" height="5" rx="2.5"/><rect x="318" y="108" width="24" height="5" rx="2.5"/><rect x="318" y="120" width="24" height="5" rx="2.5"/>
+   </g>
+   <circle cx="200" cy="218" r="9" fill="#00b8d9"/><circle cx="200" cy="218" r="4" fill="#fff"/>
+   <circle cx="70" cy="120" r="32" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+   <circle cx="330" cy="120" r="32" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="url(#gEdge)"/><path d="M11 13l9 15 9-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9c4 2 8 2 12 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></symbol>
+ </defs>
+</svg>
+
+<div class="app">
+<header>
+ <a class="logo" href="https://vexora-the.myshopify.com/" target="_blank" rel="noopener"><svg><use href="#mark"/></svg>Vexora</a>
+ <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+ <span class="count" id="count">Paso 1 de 5</span>
+</header>
+
+<main id="main">
+ <div class="blob b1" id="b1"></div><div class="blob b2" id="b2"></div>
+
+ <!-- 1 Bienvenida -->
+ <section class="screen" data-s="0" aria-label="Bienvenida">
+  <div class="wrap">
+   <div class="copy">
+    <span class="tag rv" style="--d:0">Guía rápida · 1 minuto</span>
+    <h1 class="rv" style="--d:1">¡Bienvenido a Vexora! <span class="wave">👋</span></h1>
+    <p class="lead rv" style="--d:2">Estamos encantados de que quieras conocer nuestro producto. Te mostramos en pocos pasos cómo verlo y comprarlo.</p>
+    <button class="btn pri shine rv" style="--d:3" data-go="1">Empezar el recorrido <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+   <div class="hero-art rv" style="--d:1">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <div class="disc">
+     <svg class="fan float" viewBox="0 0 400 320" role="img" aria-label="Ventilador de cuello sin aspas">
+      <use href="#fan"/>
+      <g class="wind" fill="none" stroke="#00b8d9" stroke-width="4" stroke-linecap="round" opacity=".8">
+       <path d="M70 80 C60 40 90 20 80 -20"/><path d="M90 85 C95 45 70 25 85 -15"/><path d="M330 80 C340 40 310 20 320 -20"/><path d="M310 85 C305 45 330 25 315 -15"/>
+      </g>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 2 WhatsApp -->
+ <section class="screen" data-s="1" aria-label="Entrar a la tienda">
+  <div class="wrap">
+   <div class="copy">
+    <span class="tag rv" style="--d:0">Paso 2 · Entrá a la tienda</span>
+    <h2 class="rv" style="--d:1">Del chat a la tienda, con un toque</h2>
+    <ol class="steps" id="waSteps">
+     <li class="rv" style="--d:2"><b>1</b><span>Buscá el enlace que te enviamos por WhatsApp.</span></li>
+     <li class="rv" style="--d:3"><b>2</b><span>Tocá sobre el enlace.</span></li>
+     <li class="rv" style="--d:4"><b>3</b><span>Se abre nuestra tienda Vexora. ¡Listo!</span></li>
+    </ol>
+    <button class="replay rv" style="--d:5" id="waReplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ver la animación de nuevo</button>
+   </div>
+   <div class="phone rv" style="--d:1" aria-hidden="true">
+    <div class="scr" id="waScr">
+     <div class="wa">
+      <div class="wa-h"><span class="av"><svg><use href="#mark"/></svg></span><div><b>Vexora</b><small>en línea</small></div></div>
+      <div class="chat">
+       <div class="msg out" id="m1">Hola, quiero info del ventilador de cuello 🙂<time>10:24</time></div>
+       <div class="msg" id="m2">¡Hola! 👋 Gracias por tu interés. Te invito a conocer nuestro ventilador de cuello:<time>10:25</time></div>
+       <div class="msg" id="m3"><span class="lnk" id="lnk">vexora-the.myshopify.com</span>
+        <div class="prev"><span class="av"><svg><use href="#mark"/></svg></span><div><b>Vexora</b><span>Tienda online</span></div></div><time>10:25</time></div>
+      </div>
+     </div>
+     <div class="store">
+      <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>vexora-the.myshopify.com</div>
+      <div class="st-h"><span>Vexora</span><span style="color:var(--aqua)">●</span></div>
+      <div class="st-hero"><svg viewBox="0 0 400 320"><use href="#fan"/></svg></div>
+      <div class="sk"></div><div class="sk s"></div>
+      <div class="st-btn">Ver producto</div>
+     </div>
+     <div class="finger" id="finger"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 3 Producto -->
+ <section class="screen" data-s="2" aria-label="Conocé el producto">
+  <div class="wrap">
+   <div class="prod rv" style="--d:0">
+    <svg class="fan float" viewBox="0 0 400 320" role="img" aria-label="Ventilador de cuello sin aspas">
+     <use href="#fan"/>
+     <g class="wind" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+      <path d="M70 80 C60 40 90 20 80 -20"/><path d="M90 85 C95 45 70 25 85 -15"/><path d="M330 80 C340 40 310 20 320 -20"/><path d="M310 85 C305 45 330 25 315 -15"/>
+     </g>
+    </svg>
+    <span class="chip" style="--d:0;top:9%;left:7%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h7"/></svg>Aire fresco</span>
+    <span class="chip" style="--d:1;bottom:10%;right:7%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Sin aspas</span>
+   </div>
+   <div class="copy">
+    <span class="tag rv" style="--d:0">Paso 3 · Conocé el producto</span>
+    <h2 class="rv" style="--d:1">Ventilador de cuello sin aspas</h2>
+    <p class="lead rv" style="--d:2">Frescura que va con vos, sin ocupar tus manos.</p>
+    <div class="ben" id="ben"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 4 Comprar -->
+ <section class="screen" data-s="3" aria-label="Cómo comprar">
+  <div class="wrap">
+   <div class="copy">
+    <span class="tag rv" style="--d:0">Paso 4 · Comprá fácil</span>
+    <h2 class="rv" style="--d:1">Tu compra en 5 pasos simples</h2>
+    <ol class="steps" id="buySteps"></ol>
+    <button class="replay rv" style="--d:8" id="buyReplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ver la animación de nuevo</button>
+   </div>
+   <div class="phone rv" style="--d:1" aria-hidden="true">
+    <div class="scr">
+     <div class="pp">
+      <div class="zone" data-z="0"><div class="st-hero"><svg viewBox="0 0 400 320"><use href="#fan"/></svg></div></div>
+      <div class="zone" data-z="1"><h4>Ventilador de cuello</h4><div class="pr">Precio e información en la tienda</div><div class="sk" style="margin:8px 0 0"></div><div class="sk s" style="margin:6px 0 0"></div></div>
+      <div class="zone" data-z="2"><div class="opts"><span>Opción A</span><span>Opción B</span><span>Opción C</span></div></div>
+      <div class="zone" data-z="3"><div class="st-btn">Comprar</div></div>
+     </div>
+     <div class="pay" id="pay">
+      <h4>Finalizar compra</h4>
+      <div class="fld"></div><div class="fld"></div><div class="fld half"></div>
+      <div class="note" style="font-size:11px">Elegí uno de los métodos de pago que te muestra la tienda</div>
+      <div class="st-btn" style="margin:4px 0 0">Continuar</div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 5 Final -->
+ <section class="screen" data-s="4" aria-label="Gracias">
+  <div class="conf" id="conf"></div>
+  <div class="final">
+   <div class="heart rv" style="--d:0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+   <h1 class="rv" style="--d:1">¡Gracias por visitar Vexora! 💙</h1>
+   <p class="lead rv" style="--d:2">Esperamos que encuentres lo que estás buscando.</p>
+   <div class="row rv" style="--d:3">
+    <a class="btn pri shine" href="https://vexora-the.myshopify.com/" target="_blank" rel="noopener">Ir a la tienda Vexora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <button class="btn ghost" data-go="0">Ver la guía otra vez</button>
+   </div>
+   <p class="note rv" style="--d:4">¿Tenés dudas? Escribinos por el mismo chat de WhatsApp.<br>vexora-the.myshopify.com</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <button class="btn ghost" id="prev" disabled>Atrás</button>
+ <div class="dots" id="dots"></div>
+ <button class="btn pri" id="next">Siguiente</button>
+</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic={
+ wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h7"/>',
+ bag:'<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+ hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A5.5 5.5 0 0 1 5 17.5L3.5 14a1.5 1.5 0 0 1 2.6-1.4L8 15"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ben=[['wind','Diseño sin aspas','Aire fresco sin hélices a la vista.'],['bag','Cómodo de transportar','Liviano para llevar a donde vayas.'],['hand','Manos libres','Lo usás en el cuello mientras hacés lo tuyo.'],['sun','Ideal para el calor','Tu aliado en los días más calurosos.']];
+$('#ben').innerHTML=ben.map(([i,t,d],k)=>`<div class="rv" style="--d:${k+3}"><i>${svg(ic[i])}</i><b>${t}</b><small>${d}</small></div>`).join('');
+const buy=['Entrá a la página del producto.','Revisá el precio y la información.','Elegí las opciones disponibles.','Tocá el botón de compra.','Seguí los pasos de pago que te muestra la tienda.'];
+$('#buySteps').innerHTML=buy.map((t,k)=>`<li class="rv" style="--d:${k+2}"><b>${k+1}</b><span>${t}</span></li>`).join('');
+
+const screens=$$('.screen'),N=screens.length;
+$('#dots').innerHTML=screens.map((s,i)=>`<button class="dot" aria-label="Ir al paso ${i+1}" data-go="${i}"></button>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,reduce?0:ms));
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+
+function waPlay(){
+ clear();
+ const scr=$('#waScr'),li=$$('#waSteps li'),f=$('#finger'),l=$('#lnk');
+ scr.classList.remove('open');$$('.msg').forEach(m=>m.classList.remove('show'));li.forEach(x=>x.classList.remove('act','done'));l.classList.remove('hl');f.classList.remove('tap');
+ later(()=>$('#m1').classList.add('show'),500);
+ later(()=>$('#m2').classList.add('show'),1200);
+ later(()=>{$('#m3').classList.add('show');li[0].classList.add('act')},1900);
+ later(()=>l.classList.add('hl'),2500);
+ later(()=>{const r=l.getBoundingClientRect(),p=scr.getBoundingClientRect();f.style.left=(r.left-p.left+r.width/2-23)+'px';f.style.top=(r.top-p.top+r.height/2-23)+'px';f.classList.add('tap');li[0].classList.replace('act','done');li[1].classList.add('act')},3400);
+ later(()=>{f.classList.remove('tap');scr.classList.add('open');li[1].classList.replace('act','done');li[2].classList.add('act')},4400);
+}
+function buyPlay(){
+ clear();
+ const li=$$('#buySteps li'),z=$$('.zone'),pay=$('#pay'),o=$$('.opts span');
+ pay.classList.remove('in');z.forEach(x=>x.classList.remove('hl'));li.forEach(x=>x.classList.remove('act','done'));o.forEach(x=>x.classList.remove('sel'));
+ const step=k=>{li.forEach((x,i)=>{x.classList.toggle('act',i===k);x.classList.toggle('done',i<k)});z.forEach((x,i)=>x.classList.toggle('hl',i===k))};
+ [0,1,2,3,4].forEach(k=>later(()=>{step(k);if(k===2)later(()=>o[0].classList.add('sel'),600);if(k===4)pay.classList.add('in')},900+k*1700));
+}
+function confetti(){
+ if(reduce)return;const c=$('#conf'),col=['#00b8d9','#0077b6','#7fdcf0','#ff6b4a','#25d366'];
+ c.innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;background:${col[Math.random()*5|0]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s"></i>`).join('');
+}
+
+function go(n){
+ n=Math.max(0,Math.min(N-1,n));if(n===cur)return;
+ const fwd=n>cur;
+ screens.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('back',i<n);if(i===n)s.scrollTop=0;});
+ if(!fwd)screens[n].classList.remove('back');
+ cur=n;
+ $('#bar').style.width=((n+1)/N*100)+'%';
+ $('#count').textContent=`Paso ${n+1} de ${N}`;
+ $$('.dot').forEach((d,i)=>{d.classList.toggle('on',i===n);d.setAttribute('aria-current',i===n?'step':'false')});
+ $('#prev').disabled=n===0;
+ const nx=$('#next');nx.textContent=n===N-1?'Ir a la tienda':'Siguiente';
+ $('#b1').style.transform=`translate(${-n*6}vmax,${n*4}vmax)`;$('#b2').style.transform=`translate(${n*7}vmax,${-n*3}vmax)`;
+ clear();
+ if(n===1)waPlay();if(n===3)buyPlay();if(n===4)confetti();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(+t.dataset.go)});
+$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>{if(cur===N-1){const a=document.createElement('a');a.href='https://vexora-the.myshopify.com/';a.target='_blank';a.rel='noopener';a.click()}else go(cur+1)};
+$('#waReplay').onclick=waPlay;$('#buyReplay').onclick=buyPlay;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null,sy=0;
+$('#main').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+
+const h=window.claude?.hot;
+h?.snapshot(()=>({s:cur}));
+const start=d=>go(d?.s|0);
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

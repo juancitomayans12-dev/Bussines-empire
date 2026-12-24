@@ -1,0 +1,160 @@
+# La verdad sobre el color de la piel — guion
+# Personajes: L = Lucía (científica), T = Tomi (curioso), S = el Sol, M = Mela (melanina), V = Vita (vitamina D)
+# "== título | subtítulo" abre un capítulo con tarjeta. {b=tablero s=paso stamp=SELLO} cambia lo que se ve.
+
+T: Lucía, te hago una pregunta fácil. ¿De qué color es la piel humana? {b=tones s=0}
+L: ¿Fácil? Esa es una de las preguntas más tramposas de toda la ciencia. {s=1}
+L: Mirá esto. Hace unos diez mil años, en lo que hoy es Inglaterra, vivía un hombre. Sus huesos aparecieron en una cueva, en un lugar llamado Cheddar. {b=cheddar s=0}
+L: Cuando los científicos leyeron su ADN, encontraron algo que nadie esperaba. Probablemente tenía ojos claros... y la piel oscura. {s=1}
+T: Pará, pará. ¿Un inglés de piel oscura? ¿Hace diez mil años?
+L: Y eso no es ni la mitad de la historia. Hoy te voy a contar por qué tu piel tiene el color que tiene. Y te adelanto algo: tu piel es un mapa del Sol.
+S: Ejem. ¿Alguien dijo... Sol?
+T: ¿Y vos quién sos?
+S: El responsable de todo esto, querido. Acomodate, que esto se pone bueno.
+
+== La verdad sobre el color de la piel | Una historia de sol, genes y viajes
+L: Empecemos por adentro. Tu piel tiene capas. La de arriba se llama epidermis, y en su base viven unas células muy especiales: los melanocitos. {b=skin s=0}
+L: Los melanocitos fabrican un pigmento. Y les presento a la estrella de hoy. {s=1}
+M: ¡Hola! ¡Soy Mela, de melanina! Soy el pigmento que le da color a tu piel, a tu pelo y a tus ojos.
+T: Ah, entonces la gente de piel oscura tiene más melanocitos, ¿no?
+M: ¡Error! Y es el primer mito del día. {stamp=MITO}
+L: Las personas de todo el mundo tienen, más o menos, la misma cantidad de melanocitos. La diferencia está en cuánto trabajan. {s=2}
+L: Cuánta melanina fabrican, de qué tipo, qué tan grandes son los paquetitos donde la guardan, y cómo se reparten por la piel.
+M: Y ojo, que somos dos hermanas. La eumelanina, que es marrón oscura, casi negra. Y la feomelanina, que es más rojiza y amarillenta. {b=melanins s=0}
+M: La mezcla de las dos, y la cantidad, arma toda la paleta de tonos humanos. Las pecas, el pelo colorado, todo eso es obra nuestra. {s=1}
+L: También suma un poquito el rojo de la sangre que se ve a través de la piel, y algunos pigmentos de los alimentos, como los carotenos. Pero la protagonista es la melanina.
+T: O sea que, en el fondo, todos tenemos el mismo equipo. Lo que cambia es cuánto lo usamos.
+L: Exacto. No existen personas sin color. Todas las pieles humanas son tonos distintos del mismo pigmento. {b=tones s=2}
+
+== El mono que se sacó el abrigo | Hace millones de años, en África
+L: Ahora viene la pregunta grande. ¿Por qué pasó todo esto? Para entenderlo, hay que viajar millones de años atrás. {b=hair s=0}
+L: Pensá en un chimpancé. Tiene el cuerpo cubierto de pelo. ¿Y sabés de qué color es la piel debajo de ese pelo?
+T: ¿Negra?
+L: Clara. La piel de un chimpancé, debajo del pelo, es bastante clara. El pelo ya hace de protector solar. {s=1}
+L: Nuestros antepasados vivían en África. Y hace, probablemente, entre uno y medio y dos millones de años, empezaron a caminar y a correr largas distancias bajo un sol tremendo. {s=2}
+L: Para no recalentarse, desarrollaron algo increíble: millones de glándulas de sudor. Y para que el sudor funcionara bien, perdieron casi todo el pelo del cuerpo.
+S: Y ahí me los encontré. Desnuditos. Sin abrigo. Bajo mis rayos.
+T: Uy. Eso no suena nada bien.
+L: No sonaba bien. Sin pelo, la piel quedaba expuesta a la radiación ultravioleta. Y la evolución hizo su jugada: favoreció a quienes tenían la piel más oscura. {s=3}
+M: ¡Ahí entré yo a trabajar a tiempo completo!
+L: Estudios de un gen llamado eme ce uno erre, clave para la melanina, sugieren que nuestros ancestros ya tenían la piel oscura hace más de un millón de años.
+T: Entonces... ¿los primeros humanos tenían la piel oscura?
+L: Así es. Todas las personas que viven hoy descienden de poblaciones africanas de piel oscura. Todas. Vos, yo, y cada persona que vas a cruzarte en tu vida. {s=4}
+
+== El dilema del Sol | Un villano que también es necesario
+T: Ok, pero si el Sol es tan peligroso, ¿por qué no seguimos todos con la piel bien oscura?
+L: Esa es la mejor pregunta de todo el video. Porque el Sol no es solamente el villano. {b=uv s=0}
+S: ¡Gracias! Por fin alguien lo dice.
+L: La luz ultravioleta hace dos cosas muy distintas en tu cuerpo. Una mala, y una buena.
+L: La mala: según la hipótesis más aceptada, la radiación ultravioleta destruye una vitamina que se llama folato. {s=1}
+T: ¿Y para qué sirve el folato?
+L: Para algo importantísimo: fabricar ADN nuevo. Es clave durante el embarazo, para que un bebé se desarrolle bien. Y también para producir espermatozoides.
+L: Así que, si el Sol te deja sin folato, el problema no es solo tuyo. Es de tus hijos. Y en la evolución, eso es lo que más pesa.
+M: ¡Por eso me pongo adelante, como una sombrilla! Absorbo esa radiación antes de que llegue a destruir el folato. {s=2}
+L: Ahora, la buena. Con un tipo de radiación ultravioleta, la U V B, tu piel fabrica vitamina D. {s=3}
+V: ¡Presente! Soy Vita, la vitamina D. Sin mí, tus huesos no aprovechan bien el calcio.
+V: Si falto, los huesos se ablandan y se deforman. Y antiguamente, eso podía complicar mucho los partos.
+T: Pará... entonces la melanina protege el folato, pero al mismo tiempo le frena el trabajo a la vitamina D.
+L: ¡Exacto! Ahí está el dilema. {b=balance s=0}
+L: Mucha melanina: folato protegido, pero menos vitamina D. Poca melanina: mucha vitamina D, pero el folato en peligro. {s=1}
+L: Esta idea la desarrollaron la antropóloga Nina Jablonski y el geógrafo George Chaplin. Y la resumieron así: el color de la piel es un equilibrio entre dos necesidades. {s=2}
+S: Yo soy el mismo Sol en todo el planeta. Pero no les pego igual a todos.
+L: Cerca del ecuador, el Sol pega fuerte todo el año. Lejos del ecuador, la luz llega más inclinada, y en invierno casi no llega U V B. {b=map s=0}
+L: Y cuando comparás el tono de piel de los pueblos originarios de cada región con la radiación ultravioleta que reciben, la coincidencia es impresionante.
+
+== El gran viaje | Cuando salimos de África
+L: Ahora sí, preparate, que viene la aventura. {b=map s=1}
+L: Hace unos cincuenta a setenta mil años, grupos de humanos modernos salieron de África y empezaron a poblar el resto del planeta. {s=2}
+T: ¿Y cambiaron de color apenas salieron?
+L: No. La evolución no es instantánea. Son miles y miles de años, generación tras generación.
+L: Los grupos que se quedaron en zonas de mucho sol, como el sur de Asia o Australia, mantuvieron la piel oscura.
+L: Pero los que se fueron muy al norte, a lugares con inviernos largos y poco sol, empezaron a tener un problema. {s=3}
+V: ¡Yo! El problema era yo. No había suficiente sol para fabricarme.
+L: Ahí, las personas con la piel un poco más clara fabricaban más vitamina D, y tenían más chances de tener hijos sanos. Y de a poco, la piel clara se volvió común.
+T: Entonces los europeos y los asiáticos del este se aclararon por el mismo camino.
+L: Acá viene lo fascinante: no. La piel clara apareció más de una vez, por caminos genéticos distintos. {b=genes s=0}
+L: En Europa se volvieron muy comunes variantes de genes como SLC24A5 y SLC45A2. En el este de Asia, en cambio, la piel clara se asocia con otras variantes, en genes como OCA2. {s=1 say=En Europa se volvieron muy comunes variantes de genes llamados ese ele ce veinticuatro a cinco, y ese ele ce cuarenta y cinco a dos. En el este de Asia, en cambio, la piel clara se asocia con otras variantes, en genes como o ce a dos.}
+M: ¡Es como llegar al mismo destino por dos rutas diferentes! {s=2}
+L: Eso, en biología, se llama evolución convergente. Y nos enseña algo clave: dos personas pueden tener un tono parecido y tener historias genéticas muy distintas.
+
+== El misterio de Cheddar | Volvamos a la cueva
+T: Che, ¿y el inglés de la cueva? Me quedé con la intriga.
+L: ¡Vamos! El Hombre de Cheddar vivió hace unos diez mil años. Era parte de los cazadores recolectores que habitaban Europa después de la última glaciación. {b=cheddar s=1}
+L: En 2018, un análisis de su ADN indicó que probablemente tenía la piel oscura, y ojos claros, posiblemente azules.
+T: ¿Pero cómo? ¿No dijimos que en el norte la piel se aclaraba?
+L: Sí, pero hay un detalle clave: la comida. {b=timeline s=0}
+L: Los cazadores y pescadores comían mucho pescado, carne e hígado. Y esos alimentos traen vitamina D lista para usar. {s=1}
+V: ¡Me traían en el plato! No necesitaban tanto sol.
+L: Después llegó la agricultura. La gente empezó a comer mucho más cereal, y la dieta quedó con menos vitamina D. {s=2}
+L: Y ahí la piel clara tuvo una ventaja enorme. Sus variantes se extendieron por Europa con los agricultores que llegaron desde Anatolia, y con migraciones posteriores.
+L: El ADN antiguo muestra que la piel clara se volvió mayoritaria en Europa recién en los últimos miles de años. En la historia humana, eso es ayer. {s=3}
+T: O sea que la idea del europeo blanco de toda la vida...
+L: ...es bastante reciente.
+L: Y hay otro caso que lo confirma. Los pueblos inuit viven en el Ártico, con muy poco sol. {b=inuit s=0}
+T: Entonces deberían tener la piel clarísima.
+L: Y sin embargo, tienen la piel más oscura de lo que uno esperaría para esa latitud. ¿Por qué?
+V: ¡Pescado y mamíferos marinos! Una dieta llena de mí. {s=1}
+L: Además, el reflejo del sol en la nieve y el hielo aumenta mucho la radiación. Así que un poco de melanina les sigue viniendo bien. {s=2}
+
+== África, todos los colores | El continente más diverso
+L: Ahora te voy a romper otro mito. ¿Existe un color de piel africano? {b=africa s=0}
+T: Y... piel oscura, ¿no?
+L: Para nada. África es el lugar del mundo con más diversidad de tonos de piel. Y con más diversidad genética, porque es donde los humanos vivimos hace más tiempo. {s=1}
+L: Ahí están algunas de las pieles más oscuras del planeta, como las de pueblos nilóticos de Sudán del Sur. Y también pieles bastante más claras, como las de los pueblos san, del sur de África. {s=2}
+M: ¡Y escuchá esto! Algunas variantes genéticas que aclaran la piel no nacieron en Europa. Nacieron en África, hace cientos de miles de años.
+L: Un estudio de 2017, liderado por la genetista Sarah Tishkoff, encontró variantes muy antiguas en genes como MFSD12 y OCA2. Algunas oscurecen la piel, otras la aclaran. Y ya existían en África mucho antes de que alguien saliera de ahí. {s=3 say=Un estudio de 2017, liderado por la genetista Sarah Tishkoff, encontró variantes muy antiguas en genes como eme efe ese de doce, y o ce a dos. Algunas oscurecen la piel, otras la aclaran. Y ya existían en África mucho antes de que alguien saliera de ahí.}
+T: Entonces, cuando la gente se fue de África, ya llevaba en la mochila genes para aclarar y para oscurecer.
+L: Exacto. La evolución no tuvo que inventar todo de cero. Muchas veces usó la variedad que ya existía.
+L: Y mirá este otro caso. Los pueblos de Melanesia, en el Pacífico, tienen la piel muy oscura, como muchos pueblos africanos. {b=map s=4}
+L: Pero genéticamente están entre los grupos humanos más alejados entre sí. Mismo tono, historias distintas. Mismo sol, misma respuesta.
+
+== Verdadero o falso | Ponete a prueba
+L: Muy bien, Tomi. Hora de ponerte a prueba. Verdadero o falso. {b=quiz s=0}
+T: Uy. Dale, dale.
+L: Primera. Las personas de piel oscura no se queman ni pueden tener cáncer de piel. {s=1}
+T: Mmm... ¿verdadero? Tienen más melanina.
+L: ¡Falso! La melanina protege, pero no es un escudo total. {stamp=FALSO}
+L: Cualquier piel se puede dañar. Y en las pieles oscuras, el cáncer de piel a veces aparece en las palmas de las manos, las plantas de los pies o debajo de las uñas. Muchas veces se detecta tarde, justamente porque nadie lo espera.
+S: Yo no discrimino, querido. Les pego a todos.
+L: Segunda. Dos hermanos, con los mismos padres, pueden tener tonos de piel bastante distintos. {s=2}
+T: ¿Verdadero?
+L: ¡Verdadero! El color de la piel depende de muchísimos genes, no de uno solo. Y cada hijo recibe una combinación distinta de sus dos padres. {stamp=VERDADERO}
+L: Tercera. Los seres humanos se dividen en razas biológicas, bien separadas por el color. {s=3}
+T: Y... eso es lo que nos enseñaron siempre, ¿no?
+L: Falso. Y esta es muy importante. {stamp=FALSO}
+L: Todos los seres humanos compartimos alrededor del noventa y nueve coma nueve por ciento de nuestro ADN. {b=pie s=0}
+L: Y de la poca variación que hay, la mayor parte está dentro de cada población, no entre poblaciones. Dos personas del mismo pueblo pueden ser más distintas genéticamente que dos personas de continentes diferentes. {s=1}
+M: ¡Y el color depende de un puñado de genes que se adaptaron al sol! No te dice casi nada del resto de tu ADN.
+L: Cuarta, y esta te va a sorprender. Algunos aparatos médicos funcionan peor en las pieles oscuras. {b=quiz s=4}
+T: No puede ser.
+L: Verdadero. Los oxímetros de pulso, esos aparatitos que se ponen en el dedo para medir el oxígeno, funcionan con luz. {stamp=VERDADERO}
+L: Varios estudios mostraron que pueden sobrestimar el oxígeno en personas de piel oscura. Durante la pandemia, eso fue un problema serio. {b=oxi s=0}
+T: O sea que no tener en cuenta la diversidad de la piel... puede salir caro.
+L: Exacto. Conocer la ciencia de la piel no es un detalle. Es salud.
+
+== Cómo se inventó la raza | Una historia más oscura
+T: Pero entonces, si la ciencia dice todo esto, ¿de dónde salió la idea de dividir a la gente por color?
+L: Esa es una historia más oscura. Y no hablo de melanina. {b=history s=0}
+L: En el siglo dieciocho, el naturalista Carl Linnaeus clasificó a los seres humanos en cuatro variedades, según el continente y el color. Y no solo describió colores: les inventó personalidades, con los europeos siempre arriba. {s=1}
+L: Poco después, Johann Blumenbach inventó el término caucásico. Eligió ese nombre porque le parecía que la gente del Cáucaso era la más bella. Esa era la ciencia de la época. {s=2}
+T: Eso no es ciencia. Eso es una opinión disfrazada de ciencia.
+L: Exacto. Y esas ideas se usaron para justificar la esclavitud, el colonialismo y muchísima violencia. {s=3}
+L: Hoy la ciencia es clara: la raza no es una categoría biológica bien definida. Es una construcción social. {s=4}
+T: Pero el racismo sí existe.
+L: Totalmente. Que la raza no sea biológica no significa que el racismo no sea real. Tiene consecuencias reales en la vida de millones de personas. Por eso entender la verdad importa tanto.
+
+== La verdad | Lo que tu piel sí cuenta
+T: Ok. Resumime todo. ¿Cuál es la verdad sobre el color de la piel? {b=recap s=0}
+L: La verdad es esta. El color de tu piel es la huella de un equilibrio entre el sol, el folato y la vitamina D. {s=1}
+M: Es melanina trabajando más o menos, según dónde vivieron tus antepasados. {s=2}
+V: Es la historia de lo que comían, de cuánto sol tenían, y de cuánto tiempo pasaron en cada lugar. {s=3}
+S: Y sí... un poquito es culpa mía. {s=4}
+L: Pero tu piel no dice si sos más inteligente, más fuerte, ni mejor persona. Y no dice de qué raza sos, porque esas categorías no existen en la biología. {b=end s=0}
+L: Si mirás bien, cada tono de piel cuenta la misma historia: la de una sola familia humana, que salió de África y se adaptó a cada rincón del planeta. {s=1}
+T: Una sola familia, con muchos tonos.
+L: Exacto. Y la próxima vez que alguien te diga que la piel define quién es una persona...
+T: ...le cuento lo del Hombre de Cheddar.
+S: Y lo mío. No te olvides de mí.
+L: Gracias por quedarte hasta el final. Si te gustó, compartilo con alguien que necesite escucharlo. {s=2}
+M: ¡Y no te olvides del protector solar!
+S: ¡Eh!
