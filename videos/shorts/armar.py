@@ -9,7 +9,10 @@ os.makedirs(W, exist_ok=True)
 SR, FPS = 48000, 30
 VOZ = {"N": dict(voice="es-AR-TomasNeural", rate="+12%", pitch="+0Hz"),
        "K": dict(voice="es-MX-JorgeNeural", rate="+6%", pitch="-18Hz"),   # Ika
-       "C": dict(voice="es-UY-MateoNeural", rate="-6%", pitch="-22Hz")}   # chimpancé
+       "C": dict(voice="es-UY-MateoNeural", rate="-6%", pitch="-22Hz"),   # chimpancé
+       "F": dict(voice="es-AR-ElenaNeural", rate="+12%", pitch="+0Hz"),   # narradora
+       "B": dict(voice="es-MX-JorgeNeural", rate="-4%", pitch="-30Hz"),   # el brazo dormido
+       "P": dict(voice="es-UY-MateoNeural", rate="+8%", pitch="+45Hz")}   # la paloma
 L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guiones.json"), encoding="utf-8"))[SID]
 
 async def voz(i, l):

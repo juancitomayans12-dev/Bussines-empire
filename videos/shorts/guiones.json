@@ -57,5 +57,32 @@
 {"w":"K","t":"Les dejé la mochila armada.","v":"mochila","sc":"savanna"},
 {"w":"N","t":"Algunas variantes aparecieron después, en el camino. Pero muchas ya viajaban con nosotros.","v":"mochila","sc":"desert","act":"walk"},
 {"w":"N","t":"¿Un solo color africano? No existe. Hay un montón.","v":"crowd","sc":"africa2"}
+],
+"6-brazo-dormido":[
+{"w":"F","t":"¿Se te durmió el brazo? Dicen que lo despertás... ¡moviendo la cabeza!","v":"brazo","s":1,"cam":"m"},
+{"w":"B","t":"Cinco minutitos más...","s":0,"cam":"x"},
+{"w":"F","t":"El truco dice así: movés la cabeza, suave, de lado a lado... y el brazo revive.","s":1,"cam":"m"},
+{"w":"F","t":"¿Y funciona? Buscamos pruebas... y no encontramos ninguna.","s":0,"big":"¿FUNCIONA?"},
+{"w":"B","t":"¡Ja! Buenas noches.","cam":"x"},
+{"w":"F","t":"¿Qué pasa de verdad? En general no es falta de sangre: es un nervio apretado.","v":"nervio","s":0},
+{"w":"F","t":"Como pisar una manguera: el mensaje no pasa."},
+{"w":"F","t":"¿Cómo lo despertás? Sacás la presión, cambiás de posición, y lo movés.","s":1,"big":"SACÁ LA PRESIÓN"},
+{"w":"F","t":"¿Y ese cosquilleo? Es el nervio, que vuelve a funcionar."},
+{"w":"B","t":"¡Auch, auch! ¡Ya me levanté!","v":"brazo","s":2,"cam":"x"},
+{"w":"F","t":"Si te pasa seguido, o no se te va, consultá a un médico.","cam":"m"},
+{"w":"F","t":"Y ahora confesá: ¿moviste la cabeza?","s":3,"cam":"c"}
+],
+"7-la-paloma-que-cuenta":[
+{"w":"N","t":"¿Sabías que las palomas mueven la cabeza... porque están contando sus pasos?","v":"paloma","s":0},
+{"w":"P","t":"Mil ochocientos uno, mil ochocientos dos...","s":1},
+{"w":"N","t":"Cuando llegan a diez mil, descansan. Por eso las ves quietas en los cables.","v":"cable"},
+{"w":"N","t":"Increíble, ¿no? Bueno... es mentira. Lo acabo de inventar.","v":"mentira"},
+{"w":"P","t":"¿Cómo que mentira? ¡Perdí la cuenta!","v":"paloma","s":2},
+{"w":"N","t":"¿Te la creíste? Si la escucharas varias veces, te sonaría cada vez más verdadera.","v":"eco"},
+{"w":"N","t":"Se llama efecto de verdad ilusoria, y se estudia desde 1977.","big":"VERDAD ILUSORIA"},
+{"w":"N","t":"Entonces, ¿por qué mueven la cabeza? Para ver mejor: la adelantan, la dejan quieta, y el cuerpo la alcanza.","v":"paloma","s":3},
+{"w":"N","t":"En un experimento, las hicieron caminar en una cinta... y dejaron de moverla.","v":"cinta","s":0},
+{"w":"P","t":"Obvio. Estaba mirando la tele.","s":1},
+{"w":"N","t":"Así que cuando alguien te diga: ¿sabías que...? Vos preguntá: ¿y la fuente?","v":"paloma","s":4,"big":"¿Y LA FUENTE?"}
 ]
 }

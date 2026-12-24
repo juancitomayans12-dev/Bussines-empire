@@ -1,6 +1,6 @@
 # Shorts de Ika (verticales, 1080×1920)
 
-Cinco shorts de unos 30 a 40 segundos. Los guiones están en `guiones.json`; los MP4 no se suben al repo.
+Siete shorts de unos 30 a 45 segundos. Los guiones están en `guiones.json`; los MP4 no se suben al repo.
 
 ## Rehacer uno
 ```
@@ -21,3 +21,10 @@ node capture.js <carpeta>                  # deja <carpeta>/short.mp4
 
 Sin confirmar en esa búsqueda: la fecha de "más de un millón de años" para la piel oscura (short 3).
 Los números de generación y las caras de la línea de tiempo son ilustrativos.
+
+### Shorts 6 y 7 ("¿Sabías que...?")
+- Brazo dormido: la búsqueda no encontró pruebas de que mover la cabeza lo despierte. Lo habitual es un nervio comprimido.
+  https://www.uclahealth.org/news/article/waking-with-numb-limbs-often-result-sleep-position
+- Paloma: que cuentan los pasos es un dato **inventado a propósito**, y el video lo aclara.
+  Lo real (Frost, 1978, cinta de correr): https://www.livescience.com/why-pigeons-bob-heads.html
+- Efecto de verdad ilusoria (Hasher y otros, 1977): https://en.wikipedia.org/wiki/Illusory_truth_effect
