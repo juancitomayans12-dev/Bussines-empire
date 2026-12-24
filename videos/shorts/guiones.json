@@ -84,5 +84,38 @@
 {"w":"N","t":"En un experimento, las hicieron caminar en una cinta... y dejaron de moverla.","v":"cinta","s":0},
 {"w":"P","t":"Obvio. Estaba mirando la tele.","s":1},
 {"w":"N","t":"Así que cuando alguien te diga: ¿sabías que...? Vos preguntá: ¿y la fuente?","v":"paloma","s":4,"big":"¿Y LA FUENTE?"}
+],
+"6-brazo-dormido-v2":[
+{"w": "F", "t": "¡Alerta! ¡Se te durmió el brazo!", "v": "alarma", "sh": 0.12, "snd": "sirena"},
+{"w": "F", "t": "Dicen que lo despertás... ¡moviendo la cabeza!", "v": "brazo", "s": 1, "cam": "m", "em": "estrellas", "snd": "boing"},
+{"w": "B", "t": "Cinco minutitos más...", "s": 0, "cam": "x"},
+{"w": "F", "t": "¿Despertador?", "v": "probar", "s": 0, "sh": 0.0, "snd": "ring"},
+{"w": "F", "t": "¿Gallo?", "s": 1, "sh": 0.0, "em": "lineas", "snd": "gallo"},
+{"w": "F", "t": "¿Trompeta?", "s": 2, "sh": 0.0, "em": "lineas", "snd": "trompeta"},
+{"w": "B", "t": "¡Shhh! ¡Silencio!", "s": 3},
+{"w": "F", "t": "¿Y lo de la cabeza? No encontramos ninguna prueba.", "v": "sinpruebas"},
+{"w": "F", "t": "¡Vamos adentro del brazo!", "v": "tunel", "em": "lineas", "snd": "sube"},
+{"w": "F", "t": "Este es un mensaje de tu cerebro. Va feliz, y...", "v": "ruta", "s": 0},
+{"w": "F", "t": "¡Pum! Nervio apretado. No pasa nadie.", "s": 1, "sh": 0.14, "snd": "pum"},
+{"w": "F", "t": "Sacá la presión, cambiá de posición, ¡y movelo!", "s": 2, "snd": "boing", "big": "SACÁ LA PRESIÓN"},
+{"w": "F", "t": "¿El cosquilleo? ¡Es el nervio, que arranca de nuevo!", "s": 3, "em": "lineas", "snd": "sube"},
+{"w": "B", "t": "¡Auch, auch! ¡Estoy vivo!", "v": "brazo", "s": 2, "cam": "x", "sh": 0.0, "snd": "boing"},
+{"w": "F", "t": "Si te pasa seguido, consultá a un médico.", "cam": "m"},
+{"w": "F", "t": "Y ahora confesá: ¿moviste la cabeza?", "s": 3, "cam": "c", "em": "confeti", "snd": "tada"}
+],
+"7-la-paloma-que-cuenta-v2":[
+{"w": "N", "t": "Las palomas te están ocultando algo.", "v": "espia", "snd": "misterio"},
+{"w": "N", "t": "Mueven la cabeza... ¡porque cuentan sus pasos!", "v": "paloma", "s": 0, "snd": "boing"},
+{"w": "P", "t": "¡Mil ochocientos uno, mil ochocientos dos!", "s": 1},
+{"w": "N", "t": "Y cuando llegan a diez mil... ¡fiesta!", "v": "fiesta", "em": "confeti", "snd": "tada", "big": "¡10.000!"},
+{"w": "N", "t": "¿Increíble? Es mentira. Lo acabo de inventar.", "v": "mentira", "snd2": "pum"},
+{"w": "P", "t": "¿Qué? ¡Perdí la cuenta!", "v": "paloma", "s": 2, "sh": 0.0, "em": "lineas", "snd": "boing"},
+{"w": "N", "t": "Pero si te lo repiten, y te lo repiten, y te lo repiten...", "v": "eco"},
+{"w": "N", "t": "¡te lo empezás a creer!", "v": "hipno", "snd": "sube"},
+{"w": "N", "t": "Se llama efecto de verdad ilusoria.", "big": "VERDAD ILUSORIA"},
+{"w": "N", "t": "¿Y la verdad? Adelantan la cabeza, la frenan, y así ven mejor.", "v": "camara", "snd": "foto"},
+{"w": "N", "t": "En una cinta de correr, ¡dejaron de hacerlo!", "v": "cinta", "s": 0, "snd": "boing"},
+{"w": "P", "t": "Obvio. Estaba mirando la tele.", "s": 1},
+{"w": "N", "t": "Así que si te dicen: ¿sabías que...? Vos: ¿y la fuente?", "v": "paloma", "s": 4, "em": "estrellas", "snd": "tada", "big": "¿Y LA FUENTE?"}
 ]
 }

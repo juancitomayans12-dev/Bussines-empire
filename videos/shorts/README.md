@@ -28,3 +28,7 @@ Los números de generación y las caras de la línea de tiempo son ilustrativos.
 - Paloma: que cuentan los pasos es un dato **inventado a propósito**, y el video lo aclara.
   Lo real (Frost, 1978, cinta de correr): https://www.livescience.com/why-pigeons-bob-heads.html
 - Efecto de verdad ilusoria (Hasher y otros, 1977): https://en.wikipedia.org/wiki/Illusory_truth_effect
+
+### Versiones `-v2`
+Los ids terminados en `-v2` activan el modo "pro": cámara en movimiento, transiciones, partículas, música a 132 bpm y efectos.
+Etiquetas de `guiones.json`: `sh` (segundo del sacudón), `em` (confeti, lineas, estrellas) y `snd` (efecto de sonido).

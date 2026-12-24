@@ -41,7 +41,7 @@ for i, l in enumerate(L):
     l["start"], l["dur"] = round(t, 3), round(len(a) / SR, 3)
     h = SR // FPS; e = np.array([np.sqrt(np.mean(a[k:k + h] ** 2)) for k in range(0, len(a), h)])
     l["env"] = [round(float(x), 2) for x in np.minimum(1, e / e.max() * 1.2)]
-    partes.append((t, a)); t += len(a) / SR + (.30 if l["t"].endswith("?") else .16)
+    partes.append((t, a)); t += len(a) / SR + ((.12 if l["t"].endswith("?") else .07) if SID.endswith("-v2") else .30 if l["t"].endswith("?") else .16)
 total = t + .35
 N = int(total * SR); voces = np.zeros(N + SR); act = np.zeros(N)
 for s, a in partes:
@@ -49,7 +49,7 @@ for s, a in partes:
 voces = voces[:N]
 
 # música: base rítmica alegre a 112 bpm, sintetizada
-rng = np.random.default_rng(3); m = np.zeros(N + SR); b = 60 / 112
+rng = np.random.default_rng(3); m = np.zeros(N + SR); PRO = SID.endswith('-v2'); b = 60 / (132 if PRO else 112)
 def pon(at, sig, g):
     k = int(at * SR)
     if 0 <= k < N: m[k:k + len(sig)] += g * sig[:len(m) - k]
@@ -66,6 +66,12 @@ for q in range(int(total / b) + 1):
     for e in (0, .5): pon(at + e * b, hat, .02)
     pon(at, nota(ch[0] - 24, .3), .13)
     for e, n in ((0, ch[0] + 12), (.5, ch[1] + 12), (.75, ch[2] + 12)): pon(at + e * b, nota(n, .12), .05)
+if PRO:   # bajo saltarín, bombo en cada tiempo y arpegio agudo
+    for q in range(int(total / b) + 1):
+        ch = [n + tr for n in prog[q // 4 % 4]]; at = q * b
+        if q % 2: pon(at, kick, .22)
+        pon(at + b / 2, nota(ch[0] - 12, .1), .12)
+        for e in range(4): pon(at + e * b / 4, nota(ch[(q + e) % 3] + 24, .06), .03)
 m = m[:N]
 K = int(.2 * SR); cs = np.concatenate([[0], np.cumsum(act)]); ix = np.arange(N)
 m *= 1 - .5 * (cs[np.minimum(ix + K//2, N)] - cs[np.maximum(ix - K//2, 0)]) / K
@@ -82,6 +88,27 @@ for l in L:
     if l.get("big"):
         y = np.arange(int(.3 * SR)) / SR; k2 = k + int(.25 * SR)
         fx[k2:k2 + len(y)] += .28 * np.sin(2*np.pi*(150*y - 120*y*y)) * np.exp(-y/.08)
+def seno(f, d, g=.2):   # f: frecuencia (número o función de t)
+    y = np.arange(int(d * SR)) / SR; fr = f(y) if callable(f) else np.full(len(y), float(f))
+    return g * np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.minimum(1, y / .005) * np.minimum(1, (d - y) / .05)
+def cola(*s): return np.concatenate(s)
+SND = {
+ "sirena": lambda: seno(lambda y: 750 + 250 * np.sign(np.sin(2*np.pi*3*y)), 1.3, .09),
+ "boing": lambda: seno(lambda y: 180 + 260 * y + 90 * np.sin(2*np.pi*14*y) * np.exp(-5*y), .45, .2),
+ "ring": lambda: seno(2100, .8, .1) * (np.sin(2*np.pi*22*np.arange(int(.8*SR))/SR) > 0),
+ "gallo": lambda: cola(seno(620, .12, .13), seno(820, .12, .13), seno(lambda y: 1050 - 500*y, .5, .13)),
+ "trompeta": lambda: sum(cola(seno(392*k, .12, .1/k), seno(523*k, .12, .1/k), seno(659*k, .45, .1/k)) for k in (1, 2, 3)),
+ "sube": lambda: seno(lambda y: 200 * 2 ** (4 * y), .6, .12),
+ "pum": lambda: seno(lambda y: 40 + 130 * np.exp(-y/.06), .5, .55) * np.exp(-np.arange(int(.5*SR))/SR/.15),
+ "tada": lambda: sum(cola(seno(523*k, .1, .09), seno(784*k, .55, .09)) for k in (1, 1.26, 1.5)),
+ "misterio": lambda: sum(seno(lambda y, k=k: k * (1 + .01*np.sin(2*np.pi*6*y)), 1.6, .07) for k in (110, 131, 156)),
+ "foto": lambda: cola(np.diff(rng.standard_normal(1201)) * .1, np.zeros(2400), np.diff(rng.standard_normal(1801)) * .1)}
+for l in L:
+    if l.get("snd"):
+        y = SND[l["snd"]](); k = int((l["start"] + l.get("sh", 0)) * SR); fx[k:k + len(y)] += y[:len(fx) - k]
+    if l.get("snd2"):   # golpe justo en la palabra "mentira"
+        w = [i for i, x in enumerate(l["t"].split()) if "mentira" in x][0]
+        y = SND[l["snd2"]](); k = int((l["start"] + l["words"][w]) * SR); fx[k:k + len(y)] += y[:len(fx) - k]
 mix = voces + m * .55 + fx[:N]; mix *= .9 / max(.9, np.abs(mix).max())
 with wave.open(f"{W}/mezcla.wav", "wb") as f:
     f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())
