@@ -1,0 +1,1 @@
+{"name":"villa-cuadra-shorts","private":true,"scripts":{"build":"bash build.sh"},"dependencies":{"three":"0.170.0","@fontsource/lilita-one":"^5.0.0"}}
